@@ -1,23 +1,27 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "culinary-lab",
+  "name": "she-ate",
   "version": "0.1.0",
-  "description": "Creative fine dining research, original dishes, professional cooking videos and practical culinary science.",
+  "description": "Research fine-dining chefs, trends, and videos, then invent original dishes with flavor science, plating, and tasting menus.",
+  "license": "MIT",
+  "homepage": "https://github.com/noppanit/she-ate",
+  "repository": "https://github.com/noppanit/she-ate",
   "author": {
-    "name": "Culinary Lab"
+    "name": "noppanit",
+    "url": "https://github.com/noppanit"
   },
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Culinary Lab",
-        "shortDescription": "Your fine-dining research chef",
-        "longDescription": "Research professional chefs and videos, invent dishes from ingredients, refine recipes and design tasting menus for home cooking.",
-        "developerName": "Culinary Lab",
+        "displayName": "She Ate",
+        "shortDescription": "Research culinary ideas and invent original dishes",
+        "longDescription": "Research fine-dining chefs, trends, and videos. Invent original dishes from ingredients, apply flavor science, design plating, and compose tasting menus.",
+        "developerName": "noppanit",
         "category": "Productivity",
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Invent three creative fine-dining dishes from my ingredients and find professional videos for the techniques."
+        "defaultPrompt": "Research new culinary ideas and invent original dishes from the ingredients I have."
       }
     }
   }
