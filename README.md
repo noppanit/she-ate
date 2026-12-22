@@ -47,9 +47,18 @@ To build a ZIP from this repo:
 ./scripts/package.sh
 ```
 
-That writes `dist/she-ate-0.1.0.zip` with `plugin.json` and `skills/` at the archive root. This README does not confirm that ChatGPT will accept that ZIP. Upload availability depends on your plan and workspace.
+That writes `dist/she-ate-<version>.zip` with `plugin.json` and `skills/` at the archive root. This README does not confirm that ChatGPT will accept that ZIP. Upload availability depends on your plan and workspace.
 
-OpenAI's [Package your plugin](https://developers.openai.com/plugins/build/plugins) guide also documents a local ChatGPT desktop path: copy the plugin folder, add a marketplace file, restart the desktop app, then install from your local source. This repository does not include a marketplace file.
+OpenAI's [Package your plugin](https://developers.openai.com/plugins/build/plugins) guide also documents a local ChatGPT desktop path: copy the plugin folder, add a marketplace file, restart the desktop app, then install from your local source. 
+
+### Codex plugin
+
+The repo is its own plugin marketplace.
+
+```bash
+codex plugin marketplace add noppanit/she-ate
+codex plugin add she-ate@she-ate
+```
 
 ### Claude Code
 
@@ -152,7 +161,9 @@ python3 scripts/validate.py
 ./scripts/package.sh
 ```
 
-`validate.py` checks `plugin.json`, skill frontmatter, and relative Markdown links. `package.sh` validates, then writes `dist/she-ate-0.1.0.zip`.
+`validate.py` checks `plugin.json`, skill frontmatter, and relative Markdown links. `package.sh` validates, then writes `dist/she-ate-<version>.zip`. `python3 scripts/smoke.py` installs that ZIP with the Codex CLI and checks that all skills load.
+
+Pushing a `v<version>` tag publishes a GitHub Release with the ZIP. Uploading it to the OpenAI plugin submission portal is manual.
 
 ## Attribution and License
 

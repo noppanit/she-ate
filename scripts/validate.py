@@ -10,7 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
-NAME_RE = re.compile(r"^[a-z0-9-]+$")
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+SEMVER_RE = re.compile(r"\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?")
+MAX_PROMPTS = 3
+MAX_PROMPT_LEN = 128
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 SKIP_PREFIXES = ("http://", "https://", "mailto:")
 REQUIRED_SKILLS = (
@@ -58,7 +61,7 @@ def validate_plugin(errors: list[str]) -> None:
 
     name = require_str(errors, data, "name", "plugin.json")
     if name is not None and not NAME_RE.fullmatch(name):
-        error(errors, "plugin.json: name must match ^[a-z0-9-]+$")
+        error(errors, "plugin.json: name must match ^[a-z0-9][a-z0-9-]*$")
 
     for key in ("version", "description", "license", "homepage", "repository"):
         require_str(errors, data, key, "plugin.json")
@@ -75,8 +78,56 @@ def validate_plugin(errors: list[str]) -> None:
     if not isinstance(interface, dict):
         error(errors, "plugin.json: missing extensions.com.openai.interface")
         return
-    for key in ("displayName", "shortDescription", "defaultPrompt"):
+    for key in ("displayName", "shortDescription", "developerName"):
         require_str(errors, interface, key, "plugin.json interface")
+
+    validate_limits(errors, data, interface)
+
+
+def validate_limits(errors: list[str], data: dict, interface: dict) -> None:
+    """Limits from OpenAI's plugin submission docs and plugin-creator spec."""
+    version = data.get("version")
+    if isinstance(version, str) and not (
+        len(version) <= 64 and SEMVER_RE.fullmatch(version)
+    ):
+        error(errors, "plugin.json: version must be semantic, at most 64 characters")
+
+    author = data.get("author")
+    author_name = author.get("name") if isinstance(author, dict) else None
+    if not isinstance(author_name, str) or not 0 < len(author_name.strip()) <= 120:
+        error(errors, "plugin.json: author.name must be 1 to 120 characters")
+
+    for key, limit in (("name", 64), ("description", 1024)):
+        value = data.get(key)
+        if isinstance(value, str) and len(value) > limit:
+            error(errors, f"plugin.json: {key} must be at most {limit} characters")
+
+    prompts = interface.get("defaultPrompt")
+    if isinstance(prompts, str):
+        prompts = [prompts]
+    if not isinstance(prompts, list) or not 0 < len(prompts) <= MAX_PROMPTS:
+        error(errors, f"plugin.json: defaultPrompt needs 1 to {MAX_PROMPTS} prompts")
+        return
+    for i, prompt in enumerate(prompts):
+        if not isinstance(prompt, str) or not 0 < len(prompt.strip()) <= MAX_PROMPT_LEN:
+            error(
+                errors,
+                f"plugin.json: defaultPrompt[{i}] must be 1 to {MAX_PROMPT_LEN} characters",
+            )
+
+
+def validate_marketplace(errors: list[str]) -> None:
+    where = ".agents/plugins/marketplace.json"
+    try:
+        data = json.loads((ROOT / where).read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        entry = data["plugins"][0]
+        if data["name"] != manifest["name"] or entry["name"] != manifest["name"]:
+            error(errors, f"{where}: names must match plugin.json name")
+        if entry["source"] != {"source": "local", "path": "./"}:
+            error(errors, f"{where}: source must be the repo root")
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        error(errors, f"{where}: unreadable or incomplete ({exc!r})")
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
@@ -171,6 +222,7 @@ def validate_links(errors: list[str]) -> int:
 def main() -> int:
     errors: list[str] = []
     validate_plugin(errors)
+    validate_marketplace(errors)
     skill_count = validate_skills(errors)
     link_count = validate_links(errors)
     if errors:

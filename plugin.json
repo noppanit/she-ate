@@ -21,7 +21,11 @@
         "capabilities": [
           "Interactive"
         ],
-        "defaultPrompt": "Give me an idea of a dish for Christmas with lamb. I don't want something simple like herb-crusted lamb. Research Michelin chefs on Instagram, TikTok, and YouTube and give me creative, unexpected flavors with modern fine-dining plating."
+        "defaultPrompt": [
+          "Give me a creative Christmas lamb dish idea with modern plating. No herb crust.",
+          "Invent three original dishes from the ingredients in my fridge.",
+          "Critique my dish and propose one concrete fix."
+        ]
       }
     }
   }
