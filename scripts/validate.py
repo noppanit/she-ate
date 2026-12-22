@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate plugin.json, skill frontmatter, and relative Markdown links."""
+"""Validate plugin.json, required skills, skill frontmatter, and relative Markdown links."""
 
 from __future__ import annotations
 
@@ -13,6 +13,17 @@ SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 NAME_RE = re.compile(r"^[a-z0-9-]+$")
 LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
 SKIP_PREFIXES = ("http://", "https://", "mailto:")
+REQUIRED_SKILLS = (
+    "chef-router",
+    "fine-dining-research",
+    "video-discovery",
+    "dish-invention",
+    "flavor-science",
+    "modern-techniques",
+    "plating-design",
+    "menu-design",
+    "culinary-critic",
+)
 
 
 def error(errors: list[str], message: str) -> None:
@@ -93,6 +104,10 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
 
 
 def validate_skills(errors: list[str]) -> int:
+    for name in REQUIRED_SKILLS:
+        path = ROOT / "skills" / name / "SKILL.md"
+        if not path.is_file():
+            error(errors, f"skills/{name}/SKILL.md: required skill file not found")
     skill_files = sorted(ROOT.glob("skills/*/SKILL.md"))
     if not skill_files:
         error(errors, "skills: expected at least 1 skills/*/SKILL.md")
