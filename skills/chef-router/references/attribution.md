@@ -1,0 +1,1 @@
+Architecture inspired by the public README of Chef Agentic Skills (https://github.com/DedInc/chef-agentic-skills), copyright 2026 Vladislav Zenkevich, MIT licensed. These workflows are independently authored; upstream skill files were not imported. See upstream LICENSE and DISCLAIMER.
