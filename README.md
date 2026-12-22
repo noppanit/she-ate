@@ -12,6 +12,8 @@
 
 > Give me an idea of a dish for Christmas with lamb. I don't want something simple like herb-crusted lamb. Research Michelin chefs on Instagram, TikTok, and YouTube and give me creative, unexpected flavors with modern fine-dining plating.
 
+Worked example: [examples/christmas-lamb-ideas.md](examples/christmas-lamb-ideas.md)
+
 What She Ate does differently:
 
 - **Active creator research.** Searches Instagram, TikTok, and YouTube for Michelin chefs and plating reels, then cites real posts and videos.
@@ -111,36 +113,34 @@ flowchart TD
 | [menu-design](skills/menu-design/SKILL.md) | Composes multi-course tasting menus with progression, make-ahead plans, and shopping lists. |
 | [culinary-critic](skills/culinary-critic/SKILL.md) | Critiques dishes, recipes, and experiments, then proposes one concrete fix or small test. |
 
-## More prompts to try
+## Starter prompts
 
-**New dish and trend research**
+These cover the main uses.
 
-```
-Research current fine-dining trends for lamb. Search Michelin chefs and tasting-menu accounts on Instagram, TikTok, and YouTube. Return three distinct directions with cited creators, plating geometry, and flavor bridges I can cook at home.
-```
-
-**Fridge-to-tasting-menu invention**
+**Occasion + ingredient**
 
 ```
-Invent three original fine-dining dishes from what I have: lamb shoulder, yogurt, preserved lemon, pistachios, honey, and mint. I have a Dutch oven, sheet pan, and blender, and 3 hours. Reject cliches such as herb-crusted proteins, balsamic glaze, and microgreen garnish. Pick the strongest idea and give a prototype recipe.
+Give me an idea of a dish for [occasion] with [ingredient]. I don't want something simple like herb-crusted lamb. I want creative, unexpected flavors and modern fine-dining plating.
 ```
 
-**Flavor science**
+The flagship above is this pattern with Christmas and lamb.
+
+**Fridge ingredients**
 
 ```
-Why do lamb and preserved lemon work together? Separate established pairings from hypotheses, then suggest two unexpected partners and a small tasting test.
+Invent three original fine-dining dishes from what I have: lamb shoulder, yogurt, preserved lemon, pistachios, honey, and mint. I have a Dutch oven, sheet pan, and blender, and 3 hours. Reject herb-crusted proteins, balsamic glaze, and microgreen garnish.
 ```
 
-**Video technique discovery**
+**Plating only**
 
 ```
-Find professional videos for lamb saddle roasting and modern plating on YouTube, Instagram, and TikTok. Verify direct URLs, say what you actually inspected, and tell me what to copy for a home kitchen.
+Plate this dish only: coffee-cacao lamb with cultured cream, on a round white plate. Give geometry, sauce placement, temperature contrast, and assembly order. Skip parsley and microgreens. Do not invent a new recipe.
 ```
 
-**Recipe critique**
+**Critique my dish**
 
 ```
-Critique this recipe: herb-crusted rack of lamb with balsamic glaze and microgreens. Flag the most consequential weaknesses in balance, doneness, and feasibility, then propose one small experiment with a single changed variable.
+Critique my dish: herb-crusted rack of lamb with balsamic glaze and microgreens. Flag the most consequential weaknesses in flavor, plating, and feasibility, then propose one concrete fix.
 ```
 
 Full cookbook: [examples/prompts.md](examples/prompts.md).

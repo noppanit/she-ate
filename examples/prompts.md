@@ -8,15 +8,33 @@ Give me an idea of a dish for Christmas with lamb. I don't want something simple
 
 Worked example: [christmas-lamb-ideas.md](christmas-lamb-ideas.md)
 
+## Starter prompts
+
+### Occasion + ingredient
+
+Give me an idea of a dish for [occasion] with [ingredient]. I don't want something simple like [cliche]. I want creative, unexpected flavors and modern fine-dining plating.
+
+The flagship Christmas lamb prompt is this pattern.
+
+### Fridge ingredients
+
+Invent three original fine-dining dishes from what I have: [list ingredients]. I have [equipment] and [time]. Reject herb-crusted proteins, balsamic glaze, and microgreen garnish.
+
+### Plating only
+
+Plate this dish only: [dish] on a [plate shape]. Give geometry, sauce placement, temperature contrast, and assembly order. Skip parsley and microgreens. Do not invent a new recipe.
+
+### Critique my dish
+
+Critique my dish: [describe the dish]. Flag the most consequential weaknesses in flavor, plating, and feasibility, then propose one concrete fix.
+
 ## New dish and culinary trend research
 
 Research current fine-dining trends for [ingredient or cuisine]. Search Michelin chefs and tasting-menu accounts on Instagram, TikTok, and YouTube. Return three distinct directions with cited creators, plating geometry, and flavor bridges I can cook at home.
 
 What are Michelin chefs doing with [ingredient] this season? Cite real posts or videos, separate documented dishes from original adaptations, and skip generic cookbook defaults.
 
-## Fridge-to-tasting-menu original dish invention
-
-Invent three original fine-dining dishes from what I have: [list ingredients]. I have [equipment] and [time]. Reject cliches such as herb-crusted proteins, balsamic glaze, and microgreen garnish. Pick the strongest idea and give a prototype recipe.
+## Fridge tasting menu
 
 Turn this fridge list into a three-course tasting menu for [N] people: [ingredients]. Keep it achievable at home, with make-ahead notes and a shopping list for anything missing.
 
@@ -32,8 +50,6 @@ Find professional videos for [technique] on YouTube, Instagram, and TikTok. Veri
 
 Show me plating reels or kitchen walkthroughs for [dish or component]. Extract geometry, texture contrast, and temperature contrast, and cite the creator.
 
-## Plating design and recipe critique
-
-Design modern fine-dining plating for [dish] on a [plate shape]. Include assembly order, sauce placement, and a garnish that is not parsley or microgreens.
+## Recipe critique
 
 Critique this recipe: [paste recipe]. Flag the most consequential weaknesses in balance, doneness, and feasibility, then propose one small experiment with a single changed variable.
