@@ -17,6 +17,7 @@ What She Ate does differently:
 - **Active creator research.** Searches Instagram, TikTok, and YouTube for Michelin chefs and plating reels, then cites real posts and videos.
 - **Anti-cliche rule.** No plain herb-crusted lamb, basic balsamic glaze, or generic parsley/microgreen garnish.
 - **Home-achievable output.** Metric recipes plus plating geometry a home cook can execute.
+- **Plated-dish picture.** When an idea is developed into a recipe, She Ate generates a picture of the plated dish and labels it as an illustration. If the host cannot generate images, it says so and still describes the plating.
 
 ## Quick Start and Install
 
@@ -25,17 +26,61 @@ git clone https://github.com/noppanit/she-ate.git
 cd she-ate
 ```
 
-### ChatGPT Plugins
+This repo is an Agent Plugins package: root [`plugin.json`](plugin.json) plus `skills/`. Install steps below follow public docs checked on 22 December 2026.
 
-Run `./scripts/package.sh` to build `dist/she-ate-0.1.0.zip`, then upload and install the plugin bundle.
+### ChatGPT
+
+OpenAI's [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) help article says a published plugin is installed from the ChatGPT Plugins directory: open Plugins, select the plugin, then select **Install plugin** if shown.
+
+This README cannot confirm that She Ate is listed in that public directory.
+
+The same help article documents ZIP upload, with limits:
+
+- On ChatGPT web, when the upload option is available, open Plugins, select **Add ZIP file**, and choose the ZIP.
+- A workspace owner or administrator can upload a ZIP from Admin console, Plugins, Add, **Upload plugin**.
+
+To build a ZIP from this repo:
+
+```bash
+./scripts/package.sh
+```
+
+That writes `dist/she-ate-0.1.0.zip` with `plugin.json` and `skills/` at the archive root. This README does not confirm that ChatGPT will accept that ZIP. Upload availability depends on your plan and workspace.
+
+OpenAI's [Package your plugin](https://developers.openai.com/plugins/build/plugins) guide also documents a local ChatGPT desktop path: copy the plugin folder, add a marketplace file, restart the desktop app, then install from your local source. This repository does not include a marketplace file.
 
 ### Claude Code
 
-Clone the repo and copy or symlink `skills/*` into `~/.claude/skills/` (or `.claude/skills/`).
+[Claude Code skills](https://code.claude.com/docs/en/skills) load personal skills from `~/.claude/skills/<skill-name>/SKILL.md` and project skills from `.claude/skills/<skill-name>/SKILL.md`. Copy or symlink each folder under `skills/` into one of those directories.
 
-### Codex / Pi
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/* ~/.claude/skills/
+```
 
-Clone the repo and point your agent skills path at `skills/` (or copy `skills/*` into `~/.codex/skills/`).
+Start a new session if a skill does not appear. Claude Code plugins use `.claude-plugin/plugin.json`. This repo does not include that file.
+
+### Codex
+
+Current [Codex skills](https://learn.chatgpt.com/docs/build-skills) docs load user skills from `~/.agents/skills` and repository skills from `.agents/skills`. Copy or symlink each folder under `skills/` into `~/.agents/skills/`.
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R skills/* ~/.agents/skills/
+```
+
+Restart Codex if a new skill does not appear.
+
+### Pi
+
+[Pi skills](https://docs.pi.dev/latest/skills) and [Pi configuration](https://docs.pi.dev/latest/configuration) load user skills from `~/.pi/agent/skills/` and project skills from `.pi/skills/`. Pi also reads `~/.agents/skills/` and `.agents/skills/`. Copy each skill folder into one of those directories.
+
+```bash
+mkdir -p ~/.pi/agent/skills
+cp -R skills/* ~/.pi/agent/skills/
+```
+
+For one session, [Pi CLI](https://docs.pi.dev/latest/cli) accepts `--skill` with a skill directory. The flag is repeatable.
 
 ## How it routes
 
