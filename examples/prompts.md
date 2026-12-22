@@ -6,6 +6,8 @@ Copy a prompt and fill in your ingredients, season, or constraints.
 
 Give me an idea of a dish for Christmas with lamb. I don't want something simple like herb-crusted lamb. Research Michelin chefs on Instagram, TikTok, and YouTube and give me creative, unexpected flavors with modern fine-dining plating.
 
+Worked example: [christmas-lamb-ideas.md](christmas-lamb-ideas.md)
+
 ## New dish and culinary trend research
 
 Research current fine-dining trends for [ingredient or cuisine]. Search Michelin chefs and tasting-menu accounts on Instagram, TikTok, and YouTube. Return three distinct directions with cited creators, plating geometry, and flavor bridges I can cook at home.
