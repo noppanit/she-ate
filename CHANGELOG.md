@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Release workflow, Codex install smoke test, and repo marketplace
-- Shorter starter prompts that fit the directory limit
+- Shorter starter prompts and short description, and a plugin icon, to meet directory submission limits
 - `CLAUDE.md` now imports `AGENTS.md`
 
 ## 0.1.0 - 2026-12-22

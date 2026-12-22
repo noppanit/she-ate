@@ -47,7 +47,7 @@ To build a ZIP from this repo:
 ./scripts/package.sh
 ```
 
-That writes `dist/she-ate-<version>.zip` with `plugin.json` and `skills/` at the archive root. This README does not confirm that ChatGPT will accept that ZIP. Upload availability depends on your plan and workspace.
+That writes `dist/she-ate-<version>.zip` with `plugin.json`, `assets/`, and `skills/` at the archive root. This README does not confirm that ChatGPT will accept that ZIP. Upload availability depends on your plan and workspace.
 
 OpenAI's [Package your plugin](https://developers.openai.com/plugins/build/plugins) guide also documents a local ChatGPT desktop path: copy the plugin folder, add a marketplace file, restart the desktop app, then install from your local source. 
 
@@ -157,6 +157,7 @@ Full cookbook: [examples/prompts.md](examples/prompts.md).
 ## Validation and Packaging
 
 ```bash
+pip install pyyaml
 python3 scripts/validate.py
 ./scripts/package.sh
 ```

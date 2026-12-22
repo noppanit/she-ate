@@ -14,7 +14,7 @@
     "com.openai": {
       "interface": {
         "displayName": "She Ate",
-        "shortDescription": "Research culinary ideas and invent original dishes",
+        "shortDescription": "Invent original dishes",
         "longDescription": "Research fine-dining chefs, trends, and videos. Invent original dishes from ingredients, apply flavor science, design plating, and compose tasting menus.",
         "developerName": "noppanit",
         "category": "Productivity",
@@ -25,7 +25,9 @@
           "Give me a creative Christmas lamb dish idea with modern plating. No herb crust.",
           "Invent three original dishes from the ingredients in my fridge.",
           "Critique my dish and propose one concrete fix."
-        ]
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
       }
     }
   }

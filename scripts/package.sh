@@ -31,7 +31,7 @@ def keep(path: Path) -> bool:
 with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as zf:
     for rel in (Path("plugin.json"), Path("LICENSE")):
         zf.write(rel, rel.as_posix())
-    for path in sorted(Path("skills").rglob("*")):
+    for path in sorted([*Path("assets").rglob("*"), *Path("skills").rglob("*")]):
         if keep(path):
             zf.write(path, path.as_posix())
 

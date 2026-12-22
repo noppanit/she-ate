@@ -31,6 +31,7 @@ Keep `$schema` as `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`. 
 ## Commands
 
 ```bash
+pip install pyyaml  # once, for the validator
 python3 scripts/validate.py
 ./scripts/package.sh
 python3 scripts/smoke.py  # needs the codex CLI
