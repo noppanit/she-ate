@@ -9,7 +9,9 @@ Instructions for coding agents working in this repository.
 - [`skills/chef-router/references/attribution.md`](skills/chef-router/references/attribution.md): required attribution; keep this file
 - [`examples/prompts.md`](examples/prompts.md): prompt cookbook
 - [`scripts/validate.py`](scripts/validate.py): plugin, frontmatter, and relative-link checks
-- [`scripts/package.sh`](scripts/package.sh): validates, then writes `dist/she-ate-0.1.0.zip`
+- [`scripts/package.sh`](scripts/package.sh): validates, then writes `dist/she-ate-<version>.zip`
+- [`scripts/smoke.py`](scripts/smoke.py): installs the ZIP and the repo with the Codex CLI
+- [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json): repo marketplace for Codex installs
 
 Point Codex, Pi, or other skill loaders at `skills/`, or copy `skills/*` into the agent skills directory.
 
@@ -29,8 +31,14 @@ Keep `$schema` as `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`. 
 ## Commands
 
 ```bash
+pip install pyyaml  # once, for the validator
 python3 scripts/validate.py
 ./scripts/package.sh
+python3 scripts/smoke.py  # needs the codex CLI
 ```
 
 `python3 scripts/validate.py` must exit 0 before every PR. Do not commit `dist/`.
+
+## Releasing
+
+Bump `version` in `plugin.json`, merge to `main`, then push the matching tag `v<version>`. `.github/workflows/release.yml` validates, packages, smoke tests, and publishes a GitHub Release with the ZIP. Uploading that ZIP to the OpenAI plugin submission portal is a manual step.
