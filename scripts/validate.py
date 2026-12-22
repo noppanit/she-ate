@@ -118,6 +118,7 @@ def validate_skills(errors: list[str]) -> int:
 def markdown_files() -> list[Path]:
     files = list(ROOT.glob("*.md"))
     files.extend(ROOT.glob("skills/**/*.md"))
+    files.extend(ROOT.glob("examples/**/*.md"))
     return sorted(set(files))
 
 
