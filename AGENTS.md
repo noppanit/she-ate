@@ -41,4 +41,4 @@ python3 scripts/smoke.py  # needs the codex CLI
 
 ## Releasing
 
-Bump `version` in `plugin.json`, merge to `main`, then push the matching tag `v<version>`. `.github/workflows/release.yml` validates, packages, smoke tests, and publishes a GitHub Release with the ZIP. Uploading that ZIP to the OpenAI plugin submission portal is a manual step.
+Bump `version` in `plugin.json` and merge to `main`. `.github/workflows/release.yml` validates, packages, smoke tests, then tags `v<version>` and publishes a GitHub Release with the ZIP. A version that already has a release is skipped. Uploading that ZIP to the OpenAI plugin submission portal is a manual step.

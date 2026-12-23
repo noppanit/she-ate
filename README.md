@@ -166,7 +166,7 @@ python3 scripts/validate.py
 
 Every run of the Validate workflow also keeps a `she-ate-plugin` download with `plugin.json`, `assets/`, and `skills/` at its root. Open the run under the Actions tab and get it from Artifacts (GitHub sign-in required).
 
-Pushing a `v<version>` tag publishes a GitHub Release with the ZIP. Uploading it to the OpenAI plugin submission portal is manual.
+Merging a new `version` in `plugin.json` to `main` tags it `v<version>` and publishes a GitHub Release with the ZIP. Uploading it to the OpenAI plugin submission portal is manual.
 
 ## Attribution and License
 

@@ -1,11 +1,18 @@
 name: Release
 
+# Publishes v<version> from plugin.json whenever main holds a version with no release yet.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -13,24 +20,38 @@ jobs:
 
   release:
     needs: test
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml==6.0.2
-      - name: Check that the tag matches plugin.json
+      - name: Decide whether to release
+        id: check
         run: |
-          version="$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')"
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match plugin.json version $version" >&2
+          tag="v$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin.json version ${tag#v}" >&2
             exit 1
           fi
-      - run: ./scripts/package.sh
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          # Fail on lookup errors rather than treating them as "not released".
+          released="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
+          if grep -qxF "$tag" <<<"$released"; then
+            echo "$tag is already released, nothing to do"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.publish
+        run: ./scripts/package.sh
       - name: Publish GitHub Release
+        if: steps.check.outputs.publish
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --generate-notes
+          TAG: ${{ steps.check.outputs.tag }}
+        run: gh release create "$TAG" dist/*.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
