@@ -8,6 +8,8 @@ Instructions for coding agents working in this repository.
 - `skills/*/SKILL.md`: one skill per directory
 - [`skills/chef-router/references/attribution.md`](skills/chef-router/references/attribution.md): required attribution; keep this file
 - [`examples/prompts.md`](examples/prompts.md): prompt cookbook
+- [`evals/`](evals/README.md): behavior evals; run them when a skill changes
+- [`docs/brand/`](docs/brand/logo.svg): logo source and banner; `assets/icon.png` is rendered from `logo.svg`
 - [`scripts/validate.py`](scripts/validate.py): plugin, frontmatter, and relative-link checks
 - [`scripts/package.sh`](scripts/package.sh): validates, then writes `dist/she-ate-<version>.zip`
 - [`scripts/smoke.py`](scripts/smoke.py): installs the ZIP and the repo with the Codex CLI
@@ -41,4 +43,4 @@ python3 scripts/smoke.py  # needs the codex CLI
 
 ## Releasing
 
-Bump `version` in `plugin.json`, merge to `main`, then push the matching tag `v<version>`. `.github/workflows/release.yml` validates, packages, smoke tests, and publishes a GitHub Release with the ZIP. Uploading that ZIP to the OpenAI plugin submission portal is a manual step.
+Bump `version` in `plugin.json` and merge to `main`. `.github/workflows/release.yml` validates, packages, smoke tests, then tags `v<version>` and publishes a GitHub Release with the ZIP. A version that already has a release is skipped. Uploading that ZIP to the OpenAI plugin submission portal is a manual step.

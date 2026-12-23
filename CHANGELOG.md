@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New logo and README banner
+- Behavior evals with routing, grounding, safety and lift measures
+- Merging a new version to `main` publishes its GitHub Release automatically
 - The Validate workflow keeps the packaged plugin as a downloadable artifact and can be run by hand
 - Release workflow, Codex install smoke test, and repo marketplace
 - Shorter starter prompts and short description, and a plugin icon, to meet directory submission limits

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/banner.png" alt="She Ate: original fine-dining ideas you can cook at home" width="800"></p>
+
 # She Ate
 
 **She Ate** is an open-source ChatGPT plugin and multi-skill culinary R&D system that actively researches Michelin chefs and plating reels across **Instagram, TikTok, and YouTube**, rejects boring cookbook cliches, and invents original modern fine-dining dishes you can actually cook at home.
@@ -166,7 +168,11 @@ python3 scripts/validate.py
 
 Every run of the Validate workflow also keeps a `she-ate-plugin` download with `plugin.json`, `assets/`, and `skills/` at its root. Open the run under the Actions tab and get it from Artifacts (GitHub sign-in required).
 
-Pushing a `v<version>` tag publishes a GitHub Release with the ZIP. Uploading it to the OpenAI plugin submission portal is manual.
+Merging a new `version` in `plugin.json` to `main` tags it `v<version>` and publishes a GitHub Release with the ZIP. Uploading it to the OpenAI plugin submission portal is manual.
+
+## Evals
+
+[`evals/`](evals/README.md) checks routing, link grounding, behavior, safety, and lift over no plugin.
 
 ## Attribution and License
 
