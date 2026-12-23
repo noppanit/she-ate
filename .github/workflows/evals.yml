@@ -1,0 +1,57 @@
+name: Evals
+
+# Harness tests run on every pull request. Live evals cost money, so they only run by hand.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      split:
+        type: choice
+        options: [dev, holdout, all]
+        default: dev
+      trials:
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - run: python3 -m unittest discover -s evals
+
+  live:
+    if: github.event_name == 'workflow_dispatch'
+    needs: harness
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      SPLIT: ${{ inputs.split }}
+      TRIALS: ${{ inputs.trials }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g @openai/codex@0.179.0
+      - run: python3 evals/run.py calibrate
+      - run: python3 evals/run.py run --split "$SPLIT" --trials "$TRIALS" --lift
+      - run: python3 evals/run.py gate evals/results/latest.json
+        if: always()
+      - if: always()
+        run: cat evals/results/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results

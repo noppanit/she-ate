@@ -8,6 +8,8 @@ Instructions for coding agents working in this repository.
 - `skills/*/SKILL.md`: one skill per directory
 - [`skills/chef-router/references/attribution.md`](skills/chef-router/references/attribution.md): required attribution; keep this file
 - [`examples/prompts.md`](examples/prompts.md): prompt cookbook
+- [`evals/`](evals/README.md): behavior evals; run them when a skill changes
+- [`docs/brand/`](docs/brand/logo.svg): logo source and banner; `assets/icon.png` is rendered from `logo.svg`
 - [`scripts/validate.py`](scripts/validate.py): plugin, frontmatter, and relative-link checks
 - [`scripts/package.sh`](scripts/package.sh): validates, then writes `dist/she-ate-<version>.zip`
 - [`scripts/smoke.py`](scripts/smoke.py): installs the ZIP and the repo with the Codex CLI
