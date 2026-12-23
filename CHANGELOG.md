@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Validate workflow keeps the packaged plugin as a downloadable artifact and can be run by hand
 - Release workflow, Codex install smoke test, and repo marketplace
 - Shorter starter prompts and short description, and a plugin icon, to meet directory submission limits
 - `CLAUDE.md` now imports `AGENTS.md`
