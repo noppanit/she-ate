@@ -164,6 +164,8 @@ python3 scripts/validate.py
 
 `validate.py` checks `plugin.json`, skill frontmatter, and relative Markdown links. `package.sh` validates, then writes `dist/she-ate-<version>.zip`. `python3 scripts/smoke.py` installs that ZIP with the Codex CLI and checks that all skills load.
 
+Every run of the Validate workflow also keeps a `she-ate-plugin` download with `plugin.json`, `assets/`, and `skills/` at its root. Open the run under the Actions tab and get it from Artifacts (GitHub sign-in required).
+
 Pushing a `v<version>` tag publishes a GitHub Release with the ZIP. Uploading it to the OpenAI plugin submission portal is manual.
 
 ## Attribution and License
